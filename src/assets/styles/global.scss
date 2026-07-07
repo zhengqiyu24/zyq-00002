@@ -1,0 +1,183 @@
+@import './variables.scss';
+@import './mixins.scss';
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: $font-serif;
+  background-color: $paper-white;
+  color: $ink-black;
+  line-height: 1.8;
+  font-size: 16px;
+  
+  @include media-query($breakpoint-md) {
+    font-size: 14px;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: $light-gray;
+}
+
+::-webkit-scrollbar-thumb {
+  background: $ink-black;
+  border-radius: $radius-sm;
+  
+  &:hover {
+    background: $dark-gray;
+  }
+}
+
+::selection {
+  background: $vermillion;
+  color: $paper-white;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 $spacing-md;
+  
+  @include media-query($breakpoint-lg) {
+    padding: 0 $spacing-sm;
+  }
+}
+
+.page-title {
+  font-family: $font-display;
+  font-size: 2.5rem;
+  color: $ink-black;
+  text-align: center;
+  margin-bottom: $spacing-xl;
+  position: relative;
+  
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: -$spacing-sm;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 2px;
+    background: $vermillion;
+  }
+  
+  @include media-query($breakpoint-md) {
+    font-size: 1.8rem;
+    margin-bottom: $spacing-lg;
+  }
+}
+
+.section-title {
+  font-family: $font-display;
+  font-size: 1.8rem;
+  color: $ink-black;
+  margin-bottom: $spacing-lg;
+  position: relative;
+  padding-left: $spacing-md;
+  
+  &::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 4px;
+    height: 60%;
+    background: $vermillion;
+  }
+  
+  @include media-query($breakpoint-md) {
+    font-size: 1.5rem;
+    margin-bottom: $spacing-md;
+  }
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: $spacing-sm $spacing-lg;
+  font-family: $font-serif;
+  font-size: 1rem;
+  border: 1px solid $ink-black;
+  background: transparent;
+  cursor: pointer;
+  transition: all $transition-normal;
+  text-decoration: none;
+  color: $ink-black;
+  
+  &:hover {
+    background: $ink-black;
+    color: $paper-white;
+    transform: translateY(-2px);
+  }
+  
+  &.btn-primary {
+    background: $vermillion;
+    border-color: $vermillion;
+    color: $paper-white;
+    
+    &:hover {
+      background: darken($vermillion, 10%);
+      border-color: darken($vermillion, 10%);
+    }
+  }
+  
+  &.btn-secondary {
+    border-color: $cyan-blue;
+    color: $cyan-blue;
+    
+    &:hover {
+      background: $cyan-blue;
+      color: $paper-white;
+    }
+  }
+}
+
+.card {
+  background: $paper-white;
+  border: 1px solid rgba($ink-black, 0.1);
+  border-radius: $radius-lg;
+  padding: $spacing-md;
+  transition: all $transition-normal;
+  
+  &:hover {
+    box-shadow: $shadow-md;
+    transform: translateY(-4px);
+  }
+}
+
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity $transition-normal;
+}
+
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
+}
+
+.slide-up-enter-active,
+.slide-up-leave-active {
+  transition: all $transition-normal;
+}
+
+.slide-up-enter-from,
+.slide-up-leave-to {
+  opacity: 0;
+  transform: translateY(20px);
+}
